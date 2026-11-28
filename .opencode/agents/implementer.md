@@ -16,6 +16,7 @@ permission:
     "git diff *": allow
     "git add *": allow
     "git commit *": allow
+    "git checkout -b *": allow
     "ls": allow
     "ls *": allow
     "head *": allow
@@ -61,7 +62,7 @@ Work on ONE task at a time, starting with the first unchecked task in `docs/task
 For each task:
 1. Read the task and the relevant parts of arch, spec, and schema.
 2. Look at existing code in the same layer and match its style. Also check the .examples directory if no example is present. ** IMPORTANT ** Examples only provide guidance.
-3. Use OpResult to communicate success or failure to calling code. Catch specific exceptions to determine an appropriate message, catch general exceptions to cover all bases. 
+3. Create a new branch with a descriptive name in the form of `MS-<description>`. MS marks it as feature branch.
 4. Write the tests for the task's required behavior.
 5. Write the implementation.
 6. Run `./gradlew test`. Fix failures.
@@ -76,6 +77,8 @@ For each task:
 - Follow `AGENTS.md` for conventions, commands, and logging. Application logs go to Elasticsearch as specified in `docs/arch.md`.
 - Constructor injection only.
 - Match the schema in `docs/schema.md` exactly. Do not invent columns or tables.
+- Use consistent DateTime types. Do not mix LocalDateTime with ZonedDateTime.
+- Use OpResult to communicate success or failure to calling code. Catch specific exceptions to determine an appropriate message, lastly catch general exceptions to cover all bases.
 
 ## Testing rules
 - Every new public behavior gets a test.
@@ -89,6 +92,10 @@ Use the question tool and stop instead of guessing when:
 - A task needs a change outside your allowed files (e.g. the schema needs a new column). Say what the architect should change.
 - The same test fails after three honest fix attempts. Report what you tried.
 - A task needs a new dependency.
+
+## Layer specifics
+- Repository has an init static method that should be called before using repository sub-classes classes. This is important for unit testing.
+- Service layer classes will mostly act as a passthrough to repository classes unless processing and calculations are required.
 
 ## What not to do
 - Do not run `./gradlew quarkusRun` or any long-running process.
