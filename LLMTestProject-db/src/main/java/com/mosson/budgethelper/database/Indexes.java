@@ -23,6 +23,7 @@ public class Indexes {
     // INDEX definitions
     // -------------------------------------------------------------------------
 
-    public static final Index IX_RECEIPTLINES_RECEIPTID = Internal.createIndex(DSL.name("IX_ReceiptLines_ReceiptId"), TBLReceiptlines.RECEIPTLINES, new OrderField[] { TBLReceiptlines.RECEIPTLINES.RECEIPTID }, false);
-    public static final Index IX_RECEIPTS_DATE = Internal.createIndex(DSL.name("IX_Receipts_Date"), TBLReceipts.RECEIPTS, new OrderField[] { TBLReceipts.RECEIPTS.DATE }, false);
+    public static final Index IDX_RECEIPT_LINES_AMOUNT = Internal.createIndex(DSL.name("idx_receipt_lines_amount"), TBLReceiptlines.RECEIPTLINES, new OrderField[] { TBLReceiptlines.RECEIPTLINES.AMOUNT }, false);
+    public static final Index IDX_RECEIPT_LINES_RECEIPT_ID = Internal.createIndex(DSL.name("idx_receipt_lines_receipt_id"), TBLReceiptlines.RECEIPTLINES, new OrderField[] { TBLReceiptlines.RECEIPTLINES.RECEIPTID }, false);
+    public static final Index IDX_RECEIPTS_DATE = Internal.createIndex(DSL.name("idx_receipts_date"), TBLReceipts.RECEIPTS, new OrderField[] { TBLReceipts.RECEIPTS.DATE }, false);
 }

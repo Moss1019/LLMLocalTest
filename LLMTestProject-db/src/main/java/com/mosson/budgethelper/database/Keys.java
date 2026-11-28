@@ -4,14 +4,10 @@
 package com.mosson.budgethelper.database;
 
 
-import com.mosson.budgethelper.database.tables.TBLBudgets;
 import com.mosson.budgethelper.database.tables.TBLReceiptlines;
 import com.mosson.budgethelper.database.tables.TBLReceipts;
-import com.mosson.budgethelper.database.tables.TBL__Efmigrationshistory;
-import com.mosson.budgethelper.database.tables.records.TBLBudgetsRecord;
 import com.mosson.budgethelper.database.tables.records.TBLReceiptlinesRecord;
 import com.mosson.budgethelper.database.tables.records.TBLReceiptsRecord;
-import com.mosson.budgethelper.database.tables.records.TBL__EfmigrationshistoryRecord;
 
 import org.jooq.ForeignKey;
 import org.jooq.TableField;
@@ -32,14 +28,12 @@ public class Keys {
     // UNIQUE and PRIMARY KEY definitions
     // -------------------------------------------------------------------------
 
-    public static final UniqueKey<TBL__EfmigrationshistoryRecord> PK___EFMIGRATIONSHISTORY = Internal.createUniqueKey(TBL__Efmigrationshistory.__EFMIGRATIONSHISTORY, DSL.name("PK___EFMigrationsHistory"), new TableField[] { TBL__Efmigrationshistory.__EFMIGRATIONSHISTORY.MIGRATIONID }, true);
-    public static final UniqueKey<TBLBudgetsRecord> PK_BUDGETS = Internal.createUniqueKey(TBLBudgets.BUDGETS, DSL.name("PK_Budgets"), new TableField[] { TBLBudgets.BUDGETS.ID }, true);
-    public static final UniqueKey<TBLReceiptlinesRecord> PK_RECEIPTLINES = Internal.createUniqueKey(TBLReceiptlines.RECEIPTLINES, DSL.name("PK_ReceiptLines"), new TableField[] { TBLReceiptlines.RECEIPTLINES.ID }, true);
-    public static final UniqueKey<TBLReceiptsRecord> PK_RECEIPTS = Internal.createUniqueKey(TBLReceipts.RECEIPTS, DSL.name("PK_Receipts"), new TableField[] { TBLReceipts.RECEIPTS.ID }, true);
+    public static final UniqueKey<TBLReceiptlinesRecord> RECEIPTLINES_PKEY = Internal.createUniqueKey(TBLReceiptlines.RECEIPTLINES, DSL.name("receiptlines_pkey"), new TableField[] { TBLReceiptlines.RECEIPTLINES.ID }, true);
+    public static final UniqueKey<TBLReceiptsRecord> RECEIPTS_PKEY = Internal.createUniqueKey(TBLReceipts.RECEIPTS, DSL.name("receipts_pkey"), new TableField[] { TBLReceipts.RECEIPTS.ID }, true);
 
     // -------------------------------------------------------------------------
     // FOREIGN KEY definitions
     // -------------------------------------------------------------------------
 
-    public static final ForeignKey<TBLReceiptlinesRecord, TBLReceiptsRecord> RECEIPTLINES__FK_RECEIPTLINES_RECEIPTS_RECEIPTID = Internal.createForeignKey(TBLReceiptlines.RECEIPTLINES, DSL.name("FK_ReceiptLines_Receipts_ReceiptId"), new TableField[] { TBLReceiptlines.RECEIPTLINES.RECEIPTID }, Keys.PK_RECEIPTS, new TableField[] { TBLReceipts.RECEIPTS.ID }, true, ForeignKeyRule.CASCADE, ForeignKeyRule.NO_ACTION);
+    public static final ForeignKey<TBLReceiptlinesRecord, TBLReceiptsRecord> RECEIPTLINES__RECEIPTLINES_RECEIPTID_FKEY = Internal.createForeignKey(TBLReceiptlines.RECEIPTLINES, DSL.name("receiptlines_receiptid_fkey"), new TableField[] { TBLReceiptlines.RECEIPTLINES.RECEIPTID }, Keys.RECEIPTS_PKEY, new TableField[] { TBLReceipts.RECEIPTS.ID }, true, ForeignKeyRule.CASCADE, ForeignKeyRule.NO_ACTION);
 }

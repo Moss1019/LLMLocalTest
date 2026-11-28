@@ -28,9 +28,9 @@ A backend application to help keep track of grocery expenses, added manually thr
 - Quarkus test for testing
 
 ## Commands
-- build: `gradle quarkusBuild`
-- test: `gradle test`
-- test a single class: `gradle test --tests com.mosson.<TEST CLASS>`
+- build: `./gradlew quarkusBuild`
+- test: `./gradlew test`
+- test a single class: `./gradlew test --tests com.mosson.<TEST CLASS>`
 - create a local commit: `git add . && git commit -m "<description of changes>"`
 
 ## Definition of done

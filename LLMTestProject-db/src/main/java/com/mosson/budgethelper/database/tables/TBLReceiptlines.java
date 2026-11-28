@@ -47,7 +47,7 @@ public class TBLReceiptlines extends TableImpl<TBLReceiptlinesRecord> {
     private static final long serialVersionUID = 1L;
 
     /**
-     * The reference instance of <code>public.ReceiptLines</code>
+     * The reference instance of <code>public.receiptlines</code>
      */
     public static final TBLReceiptlines RECEIPTLINES = new TBLReceiptlines();
 
@@ -60,24 +60,24 @@ public class TBLReceiptlines extends TableImpl<TBLReceiptlinesRecord> {
     }
 
     /**
-     * The column <code>public.ReceiptLines.Id</code>.
+     * The column <code>public.receiptlines.id</code>.
      */
-    public final TableField<TBLReceiptlinesRecord, String> ID = createField(DSL.name("Id"), SQLDataType.VARCHAR(36).nullable(false), this, "");
+    public final TableField<TBLReceiptlinesRecord, String> ID = createField(DSL.name("id"), SQLDataType.VARCHAR(36).nullable(false), this, "");
 
     /**
-     * The column <code>public.ReceiptLines.ReceiptId</code>.
+     * The column <code>public.receiptlines.receiptid</code>.
      */
-    public final TableField<TBLReceiptlinesRecord, String> RECEIPTID = createField(DSL.name("ReceiptId"), SQLDataType.VARCHAR(36).nullable(false), this, "");
+    public final TableField<TBLReceiptlinesRecord, String> RECEIPTID = createField(DSL.name("receiptid"), SQLDataType.VARCHAR(36).nullable(false), this, "");
 
     /**
-     * The column <code>public.ReceiptLines.Title</code>.
+     * The column <code>public.receiptlines.title</code>.
      */
-    public final TableField<TBLReceiptlinesRecord, String> TITLE = createField(DSL.name("Title"), SQLDataType.CLOB.nullable(false), this, "");
+    public final TableField<TBLReceiptlinesRecord, String> TITLE = createField(DSL.name("title"), SQLDataType.CLOB.nullable(false), this, "");
 
     /**
-     * The column <code>public.ReceiptLines.Amount</code>.
+     * The column <code>public.receiptlines.amount</code>.
      */
-    public final TableField<TBLReceiptlinesRecord, BigDecimal> AMOUNT = createField(DSL.name("Amount"), SQLDataType.NUMERIC.nullable(false), this, "");
+    public final TableField<TBLReceiptlinesRecord, BigDecimal> AMOUNT = createField(DSL.name("amount"), SQLDataType.NUMERIC(10, 2).nullable(false), this, "");
 
     private TBLReceiptlines(Name alias, Table<TBLReceiptlinesRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
@@ -88,24 +88,24 @@ public class TBLReceiptlines extends TableImpl<TBLReceiptlinesRecord> {
     }
 
     /**
-     * Create an aliased <code>public.ReceiptLines</code> table reference
+     * Create an aliased <code>public.receiptlines</code> table reference
      */
     public TBLReceiptlines(String alias) {
         this(DSL.name(alias), RECEIPTLINES);
     }
 
     /**
-     * Create an aliased <code>public.ReceiptLines</code> table reference
+     * Create an aliased <code>public.receiptlines</code> table reference
      */
     public TBLReceiptlines(Name alias) {
         this(alias, RECEIPTLINES);
     }
 
     /**
-     * Create a <code>public.ReceiptLines</code> table reference
+     * Create a <code>public.receiptlines</code> table reference
      */
     public TBLReceiptlines() {
-        this(DSL.name("ReceiptLines"), null);
+        this(DSL.name("receiptlines"), null);
     }
 
     public <O extends Record> TBLReceiptlines(Table<O> path, ForeignKey<O, TBLReceiptlinesRecord> childPath, InverseForeignKey<O, TBLReceiptlinesRecord> parentPath) {
@@ -148,27 +148,27 @@ public class TBLReceiptlines extends TableImpl<TBLReceiptlinesRecord> {
 
     @Override
     public List<Index> getIndexes() {
-        return Arrays.asList(Indexes.IX_RECEIPTLINES_RECEIPTID);
+        return Arrays.asList(Indexes.IDX_RECEIPT_LINES_AMOUNT, Indexes.IDX_RECEIPT_LINES_RECEIPT_ID);
     }
 
     @Override
     public UniqueKey<TBLReceiptlinesRecord> getPrimaryKey() {
-        return Keys.PK_RECEIPTLINES;
+        return Keys.RECEIPTLINES_PKEY;
     }
 
     @Override
     public List<ForeignKey<TBLReceiptlinesRecord, ?>> getReferences() {
-        return Arrays.asList(Keys.RECEIPTLINES__FK_RECEIPTLINES_RECEIPTS_RECEIPTID);
+        return Arrays.asList(Keys.RECEIPTLINES__RECEIPTLINES_RECEIPTID_FKEY);
     }
 
     private transient TBLReceiptsPath _receipts;
 
     /**
-     * Get the implicit join path to the <code>public.Receipts</code> table.
+     * Get the implicit join path to the <code>public.receipts</code> table.
      */
     public TBLReceiptsPath receipts() {
         if (_receipts == null)
-            _receipts = new TBLReceiptsPath(this, Keys.RECEIPTLINES__FK_RECEIPTLINES_RECEIPTS_RECEIPTID, null);
+            _receipts = new TBLReceiptsPath(this, Keys.RECEIPTLINES__RECEIPTLINES_RECEIPTID_FKEY, null);
 
         return _receipts;
     }

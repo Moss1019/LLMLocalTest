@@ -51,6 +51,8 @@ This project is layered by responsibility. Every design must respect it:
 - `service`: all business logic and transaction boundaries.
 - `repository`: PostgreSQL access only.
 - Dependencies flow resource → service → repository. Never skip a layer.
+- Model IDs are Java UUIDs, saved as text in a database, ** UNLESS ** the model has a clear ID field available.
+- REST methods return the model object they operate on. (creating/deleting a receipt returns the entire object, not just an ID)
 
 Data stores:
 - PostgreSQL is the system of record. For every feature, define the tables/columns, constraints, indexes, and any migrations needed.

@@ -4,10 +4,8 @@
 package com.mosson.budgethelper.database;
 
 
-import com.mosson.budgethelper.database.tables.TBLBudgets;
 import com.mosson.budgethelper.database.tables.TBLReceiptlines;
 import com.mosson.budgethelper.database.tables.TBLReceipts;
-import com.mosson.budgethelper.database.tables.TBL__Efmigrationshistory;
 
 import java.util.Arrays;
 import java.util.List;
@@ -32,22 +30,12 @@ public class TBLPublic extends SchemaImpl {
     public static final TBLPublic PUBLIC = new TBLPublic();
 
     /**
-     * The table <code>public.__EFMigrationsHistory</code>.
-     */
-    public final TBL__Efmigrationshistory __EFMIGRATIONSHISTORY = TBL__Efmigrationshistory.__EFMIGRATIONSHISTORY;
-
-    /**
-     * The table <code>public.Budgets</code>.
-     */
-    public final TBLBudgets BUDGETS = TBLBudgets.BUDGETS;
-
-    /**
-     * The table <code>public.ReceiptLines</code>.
+     * The table <code>public.receiptlines</code>.
      */
     public final TBLReceiptlines RECEIPTLINES = TBLReceiptlines.RECEIPTLINES;
 
     /**
-     * The table <code>public.Receipts</code>.
+     * The table <code>public.receipts</code>.
      */
     public final TBLReceipts RECEIPTS = TBLReceipts.RECEIPTS;
 
@@ -67,8 +55,6 @@ public class TBLPublic extends SchemaImpl {
     @Override
     public final List<Table<?>> getTables() {
         return Arrays.asList(
-            TBL__Efmigrationshistory.__EFMIGRATIONSHISTORY,
-            TBLBudgets.BUDGETS,
             TBLReceiptlines.RECEIPTLINES,
             TBLReceipts.RECEIPTS
         );

@@ -5,6 +5,8 @@ subprojects {
     version '1.0'
 
     def jooqVersion = '3.20.5'
+    def junitVersion = '5.13.4'
+    def mockitoVersion = '5.19.0'
     def postgresVersion = '42.7.3'
     def junitPlatformVersion = '6.0.3'
 
@@ -16,7 +18,11 @@ subprojects {
         // postgres driver
         implementation "org.postgresql:postgresql:${postgresVersion}"
 
+        testImplementation platform("org.junit:junit-bom:${junitVersion}")
+        testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+        testImplementation "org.mockito:mockito-junit-jupiter:${mockitoVersion}"
         testRuntimeOnly "org.junit.platform:junit-platform-launcher:${junitPlatformVersion}"
+
     }
 
     repositories {

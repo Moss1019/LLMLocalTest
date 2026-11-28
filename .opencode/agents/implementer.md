@@ -12,12 +12,21 @@ permission:
     "*": deny
     "git log *": allow
     "git status": allow
+    "git diff": allow
     "git diff *": allow
+    "git add *": allow
+    "git commit *": allow
+    "ls": allow
     "ls *": allow
+    "head *": allow
+    "tail *": allow
     "./gradlew *": ask
-    "./gradlew quarkusBuild": allow
     "./gradlew test": allow
-    "./gradlew quarkusRun": deny
+    "./gradlew test *": allow
+    "./gradlew build*": allow
+    "./gradlew quarkusBuild": allow
+    "./gradlew quarkusDev*": deny
+    "./gradlew quarkusRun*": deny
   read: allow
   grep: allow
   glob: allow
@@ -52,11 +61,12 @@ Work on ONE task at a time, starting with the first unchecked task in `docs/task
 For each task:
 1. Read the task and the relevant parts of arch, spec, and schema.
 2. Look at existing code in the same layer and match its style. Also check the .examples directory if no example is present. ** IMPORTANT ** Examples only provide guidance.
-3. Write the tests for the task's required behavior.
-4. Write the implementation.
-5. Run `./gradlew test`. Fix failures.
-6. When tests pass, tick the task's checkbox in `docs/tasks.md`.
-7. Report briefly: what you changed, which tests cover it, anything notable. Then stop and wait. Do not start the next task unprompted.
+3. Use OpResult to communicate success or failure to calling code. Catch specific exceptions to determine an appropriate message, catch general exceptions to cover all bases. 
+4. Write the tests for the task's required behavior.
+5. Write the implementation.
+6. Run `./gradlew test`. Fix failures.
+7. When tests pass, tick the task's checkbox in `docs/tasks.md`.
+8. Report briefly: what you changed, which tests cover it, anything notable. Then stop and wait. Do not start the next task unprompted.
 
 ## Code rules
 - Respect the layers: resource → service → repository. Never skip a layer.
@@ -71,6 +81,7 @@ For each task:
 - Every new public behavior gets a test.
 - Never modify an existing test just to make it pass. If an existing test fails because of your change, explain why and ask.
 - Do not skip, disable, or delete tests.
+- For tests that require external software, the required software is running locally in docker.
 
 ## When to stop and ask
 Use the question tool and stop instead of guessing when:

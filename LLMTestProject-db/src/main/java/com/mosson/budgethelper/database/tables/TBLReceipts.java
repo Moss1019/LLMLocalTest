@@ -48,7 +48,7 @@ public class TBLReceipts extends TableImpl<TBLReceiptsRecord> {
     private static final long serialVersionUID = 1L;
 
     /**
-     * The reference instance of <code>public.Receipts</code>
+     * The reference instance of <code>public.receipts</code>
      */
     public static final TBLReceipts RECEIPTS = new TBLReceipts();
 
@@ -61,19 +61,19 @@ public class TBLReceipts extends TableImpl<TBLReceiptsRecord> {
     }
 
     /**
-     * The column <code>public.Receipts.Id</code>.
+     * The column <code>public.receipts.id</code>.
      */
-    public final TableField<TBLReceiptsRecord, String> ID = createField(DSL.name("Id"), SQLDataType.VARCHAR(36).nullable(false), this, "");
+    public final TableField<TBLReceiptsRecord, String> ID = createField(DSL.name("id"), SQLDataType.VARCHAR(36).nullable(false), this, "");
 
     /**
-     * The column <code>public.Receipts.Date</code>.
+     * The column <code>public.receipts.date</code>.
      */
-    public final TableField<TBLReceiptsRecord, OffsetDateTime> DATE = createField(DSL.name("Date"), SQLDataType.TIMESTAMPWITHTIMEZONE(6).nullable(false), this, "");
+    public final TableField<TBLReceiptsRecord, OffsetDateTime> DATE = createField(DSL.name("date"), SQLDataType.TIMESTAMPWITHTIMEZONE(6).nullable(false), this, "");
 
     /**
-     * The column <code>public.Receipts.Amount</code>.
+     * The column <code>public.receipts.amount</code>.
      */
-    public final TableField<TBLReceiptsRecord, BigDecimal> AMOUNT = createField(DSL.name("Amount"), SQLDataType.NUMERIC.nullable(false), this, "");
+    public final TableField<TBLReceiptsRecord, BigDecimal> AMOUNT = createField(DSL.name("amount"), SQLDataType.NUMERIC(10, 2).nullable(false).defaultValue(DSL.field(DSL.raw("0.00"), SQLDataType.NUMERIC)), this, "");
 
     private TBLReceipts(Name alias, Table<TBLReceiptsRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
@@ -84,24 +84,24 @@ public class TBLReceipts extends TableImpl<TBLReceiptsRecord> {
     }
 
     /**
-     * Create an aliased <code>public.Receipts</code> table reference
+     * Create an aliased <code>public.receipts</code> table reference
      */
     public TBLReceipts(String alias) {
         this(DSL.name(alias), RECEIPTS);
     }
 
     /**
-     * Create an aliased <code>public.Receipts</code> table reference
+     * Create an aliased <code>public.receipts</code> table reference
      */
     public TBLReceipts(Name alias) {
         this(alias, RECEIPTS);
     }
 
     /**
-     * Create a <code>public.Receipts</code> table reference
+     * Create a <code>public.receipts</code> table reference
      */
     public TBLReceipts() {
-        this(DSL.name("Receipts"), null);
+        this(DSL.name("receipts"), null);
     }
 
     public <O extends Record> TBLReceipts(Table<O> path, ForeignKey<O, TBLReceiptsRecord> childPath, InverseForeignKey<O, TBLReceiptsRecord> parentPath) {
@@ -144,23 +144,23 @@ public class TBLReceipts extends TableImpl<TBLReceiptsRecord> {
 
     @Override
     public List<Index> getIndexes() {
-        return Arrays.asList(Indexes.IX_RECEIPTS_DATE);
+        return Arrays.asList(Indexes.IDX_RECEIPTS_DATE);
     }
 
     @Override
     public UniqueKey<TBLReceiptsRecord> getPrimaryKey() {
-        return Keys.PK_RECEIPTS;
+        return Keys.RECEIPTS_PKEY;
     }
 
     private transient TBLReceiptlinesPath _receiptlines;
 
     /**
      * Get the implicit to-many join path to the
-     * <code>public.ReceiptLines</code> table
+     * <code>public.receiptlines</code> table
      */
     public TBLReceiptlinesPath receiptlines() {
         if (_receiptlines == null)
-            _receiptlines = new TBLReceiptlinesPath(this, null, Keys.RECEIPTLINES__FK_RECEIPTLINES_RECEIPTS_RECEIPTID.getInverseKey());
+            _receiptlines = new TBLReceiptlinesPath(this, null, Keys.RECEIPTLINES__RECEIPTLINES_RECEIPTID_FKEY.getInverseKey());
 
         return _receiptlines;
     }

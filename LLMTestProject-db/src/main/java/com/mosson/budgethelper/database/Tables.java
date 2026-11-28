@@ -4,10 +4,8 @@
 package com.mosson.budgethelper.database;
 
 
-import com.mosson.budgethelper.database.tables.TBLBudgets;
 import com.mosson.budgethelper.database.tables.TBLReceiptlines;
 import com.mosson.budgethelper.database.tables.TBLReceipts;
-import com.mosson.budgethelper.database.tables.TBL__Efmigrationshistory;
 
 
 /**
@@ -17,22 +15,12 @@ import com.mosson.budgethelper.database.tables.TBL__Efmigrationshistory;
 public class Tables {
 
     /**
-     * The table <code>public.__EFMigrationsHistory</code>.
-     */
-    public static final TBL__Efmigrationshistory __EFMIGRATIONSHISTORY = TBL__Efmigrationshistory.__EFMIGRATIONSHISTORY;
-
-    /**
-     * The table <code>public.Budgets</code>.
-     */
-    public static final TBLBudgets BUDGETS = TBLBudgets.BUDGETS;
-
-    /**
-     * The table <code>public.ReceiptLines</code>.
+     * The table <code>public.receiptlines</code>.
      */
     public static final TBLReceiptlines RECEIPTLINES = TBLReceiptlines.RECEIPTLINES;
 
     /**
-     * The table <code>public.Receipts</code>.
+     * The table <code>public.receipts</code>.
      */
     public static final TBLReceipts RECEIPTS = TBLReceipts.RECEIPTS;
 }

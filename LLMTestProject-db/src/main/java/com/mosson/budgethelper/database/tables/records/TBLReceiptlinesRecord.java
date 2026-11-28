@@ -21,56 +21,56 @@ public class TBLReceiptlinesRecord extends UpdatableRecordImpl<TBLReceiptlinesRe
     private static final long serialVersionUID = 1L;
 
     /**
-     * Setter for <code>public.ReceiptLines.Id</code>.
+     * Setter for <code>public.receiptlines.id</code>.
      */
     public void setId(String value) {
         set(0, value);
     }
 
     /**
-     * Getter for <code>public.ReceiptLines.Id</code>.
+     * Getter for <code>public.receiptlines.id</code>.
      */
     public String getId() {
         return (String) get(0);
     }
 
     /**
-     * Setter for <code>public.ReceiptLines.ReceiptId</code>.
+     * Setter for <code>public.receiptlines.receiptid</code>.
      */
     public void setReceiptid(String value) {
         set(1, value);
     }
 
     /**
-     * Getter for <code>public.ReceiptLines.ReceiptId</code>.
+     * Getter for <code>public.receiptlines.receiptid</code>.
      */
     public String getReceiptid() {
         return (String) get(1);
     }
 
     /**
-     * Setter for <code>public.ReceiptLines.Title</code>.
+     * Setter for <code>public.receiptlines.title</code>.
      */
     public void setTitle(String value) {
         set(2, value);
     }
 
     /**
-     * Getter for <code>public.ReceiptLines.Title</code>.
+     * Getter for <code>public.receiptlines.title</code>.
      */
     public String getTitle() {
         return (String) get(2);
     }
 
     /**
-     * Setter for <code>public.ReceiptLines.Amount</code>.
+     * Setter for <code>public.receiptlines.amount</code>.
      */
     public void setAmount(BigDecimal value) {
         set(3, value);
     }
 
     /**
-     * Getter for <code>public.ReceiptLines.Amount</code>.
+     * Getter for <code>public.receiptlines.amount</code>.
      */
     public BigDecimal getAmount() {
         return (BigDecimal) get(3);

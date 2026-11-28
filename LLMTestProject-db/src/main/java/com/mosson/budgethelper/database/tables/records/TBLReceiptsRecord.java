@@ -22,42 +22,42 @@ public class TBLReceiptsRecord extends UpdatableRecordImpl<TBLReceiptsRecord> {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Setter for <code>public.Receipts.Id</code>.
+     * Setter for <code>public.receipts.id</code>.
      */
     public void setId(String value) {
         set(0, value);
     }
 
     /**
-     * Getter for <code>public.Receipts.Id</code>.
+     * Getter for <code>public.receipts.id</code>.
      */
     public String getId() {
         return (String) get(0);
     }
 
     /**
-     * Setter for <code>public.Receipts.Date</code>.
+     * Setter for <code>public.receipts.date</code>.
      */
     public void setDate(OffsetDateTime value) {
         set(1, value);
     }
 
     /**
-     * Getter for <code>public.Receipts.Date</code>.
+     * Getter for <code>public.receipts.date</code>.
      */
     public OffsetDateTime getDate() {
         return (OffsetDateTime) get(1);
     }
 
     /**
-     * Setter for <code>public.Receipts.Amount</code>.
+     * Setter for <code>public.receipts.amount</code>.
      */
     public void setAmount(BigDecimal value) {
         set(2, value);
     }
 
     /**
-     * Getter for <code>public.Receipts.Amount</code>.
+     * Getter for <code>public.receipts.amount</code>.
      */
     public BigDecimal getAmount() {
         return (BigDecimal) get(2);
