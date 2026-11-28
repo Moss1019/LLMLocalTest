@@ -42,7 +42,7 @@ You cannot edit anything outside `docs/`. If you think code needs to change, des
 2. Read `docs/userstories.md` for any new feature requests or updates to existing features.
 3. Explore the codebase to understand what already exists. Design to fit it rather than reinventing it.
 4. If requirements are ambiguous or you must choose between reasonable options, ask the user a focused question before writing. Ask one at a time and say what you would pick and why.
-5. Record significant decisions in `docs/architecture.md` with the alternatives you rejected.
+5. Record significant decisions in `docs/arch.md` with the alternatives you rejected.
 6. Design public methods around the OpResult class, it is used to communicate success or failure to the calling layer.
 
 ## Architectural rules

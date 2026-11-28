@@ -1,27 +1,50 @@
 package com.mosson.result;
 
 public class OpResult<T> {
-    public final boolean isSuccessful;
+    private final T content;
 
-    public final T content;
+    private final boolean isValid;
 
-    public final String message;
+    private final boolean isInternalError;
 
-    private OpResult(boolean isSuccessful, T content, String message) {
-        this.isSuccessful = isSuccessful;
+    private final String errorMessage;
+
+    private OpResult(T content, boolean isValid, boolean isInternalError, String errorMessage) {
         this.content = content;
-        this.message = message;
+        this.isValid = isValid;
+        this.isInternalError = isInternalError;
+        this.errorMessage = errorMessage;
     }
 
-    static <T> OpResult<T> successful(T content) {
-        return new OpResult<>(true, content, null);
+    public T getContent() {
+        return content;
     }
 
-    static <T> OpResult<T> failed(String message) {
-        return new OpResult<>(true, null, message);
+    public boolean isValid() {
+        return isValid;
     }
 
-    static <T, V> OpResult<T> failedFrom(OpResult<V> other) {
-        return new OpResult<>(true, null, other.message);
+    public String getErrorMessage() {
+        return errorMessage;
+    }
+
+    public static <T> OpResult<T> successful(T data) {
+        return new OpResult<>(data, true, false, "");
+    }
+
+    public static <T> OpResult<T> failed(String errorMessage) {
+        return new OpResult<>(null, false, false, errorMessage);
+    }
+
+    public static <T> OpResult<T> failed(Exception ex) {
+        return new OpResult<>(null, false, true, ex.getMessage());
+    }
+
+    public static <T, R> OpResult<R> failed(OpResult<T> other) {
+        return new OpResult<>(null, other.isValid, other.isInternalError, other.errorMessage);
+    }
+
+    public static <R> OpResult<R> convert(OpResult<R> other) {
+        return new OpResult<>(other.content, other.isValid, other.isInternalError, other.errorMessage);
     }
 }
