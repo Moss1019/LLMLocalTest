@@ -13,3 +13,5 @@ pluginManagement {
 }
 
 rootProject.name = 'LLMTestProject'
+include 'LLMTestProject-db'
+include 'LLMTestProject-web'

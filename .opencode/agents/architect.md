@@ -5,7 +5,9 @@ temperature: 0.2
 permission:
   edit:
     "*": deny
-    "docs/**": allow
+    "docs/arch.md": allow
+    "docs/spec.md": allow
+    "docs/tasks.md": allow
   bash:
     "*": deny
     "git log *": allow

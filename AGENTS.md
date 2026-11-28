@@ -2,13 +2,27 @@
 
 A backend application to help keep track of grocery expenses, added manually through an interface or uploading an image of a receipt and having the receipt lines extracted and saved. A RESTful interface is exposed to manage and view the receipts. A monthly budget is set, and total expenses on groceries is comparable to that.
 
+## Project structure
+- LLMTestProject-db: dependency project that contains JOOQ classes
+  - `src/main/java/<base package>/budgethelper/database`: JOOQ generated classes
+  - ** IMPORTANT **: This project should not be touched, it is under user control.
+- LLMTestProject-web: main web application
+  - `src/main/java/<base package>`: application code
+  - `test/java/<base package>`: test code
+- `docs/userstories.md`: Feature requests from user, grouped by #<Epic name>
+- `docs/spec.md`: product/feature specification
+- `docs/arch.md`: project architecture
+- `docs/tasks.md`: implementation tasks with checkboxes per feature
+- `docs/review.md`: code review findings per feature
+- `docs/schema.md`: sql code that describes the database
+
 ## Project namespace (base package)
 - com.mosson
 
 ## Tech stack
 - Java 25
 - Gradle (use a local installation, via gradle command)
-- Framework: Quarkus 3.25.0
+- Quarkus 3.25.0
 - Postgres for data storage
 - Elasticsearch for logging
 - Quarkus test for testing
@@ -18,15 +32,6 @@ A backend application to help keep track of grocery expenses, added manually thr
 - test: `gradle test`
 - test a single class: `gradle test --tests com.mosson.<TEST CLASS>`
 - create a local commit: `git add . && git commit -m "<description of changes>"`
-
-## Project structure
-- `src/main/java/<base package>`: application code
-- `test/java/<base package>`: test code
-- `docs/userstories.md`: Feature requests from user, grouped by #<Epic name>
-- `docs/spec.md`: product/feature specification
-- `docs/arch.md`: project architecture
-- `docs/tasks.md`: implementation tasks with checkboxes per feature
-- `docs/review.md`: code review findings per feature
 
 ## Definition of done
 - Feature is described in docs/spec.md
@@ -59,6 +64,7 @@ A backend application to help keep track of grocery expenses, added manually thr
 ## Workflow
 This project uses three roles: architect, implementer, reviewer.
 - The architect writes and updates `docs/spec.md`, `docs/arch.md`, and `docs/tasks.md`. It does not write application code.
+- The dba works through `docs/spec.md`, `docs/arch.md`, and `docs/tasks.md` to define SQL definitions.
 - The implementer works through `docs/tasks.md` one task at a time and checks each off when its tests pass.
 - The reviewer reads changes and reports issues. It does not edit files.
 - If the spec is unclear or a task conflicts with the architecture, stop and ask instead of guessing.

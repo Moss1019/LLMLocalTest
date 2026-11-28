@@ -1,62 +1,34 @@
-plugins {
-    id 'java'
-    id 'io.quarkus'
-}
+subprojects {
+    apply plugin: 'java'
 
-group = 'com.mosson'
-version = '1.0-SNAPSHOT'
+    group 'com.mossonthetree'
+    version '1.0'
 
-repositories {
-    mavenCentral()
-}
+    def jooqVersion = '3.20.5'
+    def postgresVersion = '42.7.3'
+    def junitPlatformVersion = '6.0.3'
 
-def quarkusVersion = '3.25.0'
-def jooqVersion = '3.20.5'
-def postgresVersion = '42.7.3'
-def elasticsearchVersion = '9.0.4'
-def jacksonDatabindVersion = '3.1.1'
-def gsonVersion = '2.13.1'
-def juniPlatformVersion = '6.0.3'
+    dependencies {
+        // jooq
+        implementation "org.jooq:jooq:${jooqVersion}"
+        implementation "org.jooq:jooq-codegen:${jooqVersion}"
 
-dependencies {
-    // api and sink projects
-    implementation enforcedPlatform("io.quarkus.platform:quarkus-bom:${quarkusVersion}")
+        // postgres driver
+        implementation "org.postgresql:postgresql:${postgresVersion}"
 
-    // json support
-    implementation "io.quarkus:quarkus-rest-jsonb:${quarkusVersion}"
+        testRuntimeOnly "org.junit.platform:junit-platform-launcher:${junitPlatformVersion}"
+    }
 
-    // DI
-    implementation "io.quarkus:quarkus-arc:${quarkusVersion}"
+    repositories {
+        mavenLocal()
+        mavenCentral()
+    }
 
-    // OpenApi
-    implementation "io.quarkus:quarkus-smallrye-openapi:${quarkusVersion}"
+    test {
+        useJUnitPlatform()
+    }
 
-    // jwt security
-    implementation "io.quarkus:quarkus-smallrye-jwt:${quarkusVersion}"
-    implementation "io.quarkus:quarkus-smallrye-jwt-build:${quarkusVersion}"
-
-    // jooq
-    implementation "org.jooq:jooq:${jooqVersion}"
-    implementation "org.jooq:jooq-codegen:${jooqVersion}"
-
-    // postgres driver
-    implementation "org.postgresql:postgresql:${postgresVersion}"
-
-    // elasticsearch
-    implementation "co.elastic.clients:elasticsearch-java:${elasticsearchVersion}"
-
-    // jackson databind for elasticsearch
-    implementation "tools.jackson.core:jackson-databind:${jacksonDatabindVersion}"
-
-    // json
-    implementation "com.google.code.gson:gson:${gsonVersion}"
-
-    // Quarkus-managed JUnit 5 + Mockito (compatible versions)
-    testImplementation "io.quarkus:quarkus-junit5:${quarkusVersion}"
-    testImplementation "io.quarkus:quarkus-junit5-mockito:${quarkusVersion}"
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:${juniPlatformVersion}"
-}
-
-test {
-    useJUnitPlatform()
+    tasks.withType(Jar) {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
 }
