@@ -17,6 +17,7 @@ permission:
     "git add *": allow
     "git commit *": allow
     "git checkout -b *": allow
+    "grep *": allow
     "ls": allow
     "ls *": allow
     "head *": allow
