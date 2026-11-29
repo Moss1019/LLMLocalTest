@@ -1,0 +1,40 @@
+subprojects {
+    apply plugin: 'java'
+
+    group 'com.mossonthetree'
+    version '1.0'
+
+    def jooqVersion = '3.20.5'
+    def junitVersion = '5.13.4'
+    def mockitoVersion = '5.19.0'
+    def postgresVersion = '42.7.3'
+    def junitPlatformVersion = '6.0.3'
+
+    dependencies {
+        // jooq
+        implementation "org.jooq:jooq:${jooqVersion}"
+        implementation "org.jooq:jooq-codegen:${jooqVersion}"
+
+        // postgres driver
+        implementation "org.postgresql:postgresql:${postgresVersion}"
+
+        testImplementation platform("org.junit:junit-bom:${junitVersion}")
+        testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+        testImplementation "org.mockito:mockito-junit-jupiter:${mockitoVersion}"
+        testRuntimeOnly "org.junit.platform:junit-platform-launcher:${junitPlatformVersion}"
+
+    }
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+
+    tasks.withType(Jar) {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+}
