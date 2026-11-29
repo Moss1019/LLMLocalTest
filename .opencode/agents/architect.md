@@ -78,3 +78,5 @@ Use this shape:
 - Do not write Java code beyond short illustrative signatures in docs.
 - Do not pad docs with generic best-practice text. Everything should be specific to this project.
 - Do not mark tasks as done. That is the implementer's job.
+- Do not work on `docs/schema.md`. This is the dba's job.
+- Do not work on `docs/userstories.md`. That is the user's job.
